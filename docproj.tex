@@ -1,0 +1,246 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- PACKAGES ÉLÉGANTS ET PROFESSIONNELS ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue!70!black,
+	citecolor=green!50!black,
+	urlcolor=cyan!70!black,
+	filecolor=magenta,
+	pdftitle={Document de Projet Agile : Intégration et Test - SNCSAI},
+	pdfauthor={Équipe 10},
+	pdfsubject={Projet Scrum Multi-équipes L3 MIT 2025}
+}
+\usepackage{xcolor}
+\definecolor{micmBlue}{RGB}{0, 70, 150}
+\definecolor{headerGray}{RGB}{230, 230, 230}
+\definecolor{lightBlue}{RGB}{220, 235, 255}
+\usepackage{colortbl}
+\usepackage{booktabs} % Pour des tableaux plus élégants
+\usepackage{tcolorbox} % Pour des encadrés élégants
+
+% --- EN-TÊTE ET PIED DE PAGE PERSONNALISÉS ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhead[L]{\textbf{\small Équipe 10: Intégration \& Tests}}
+\fancyhead[R]{\textbf{\small SNCSAI - L3 MIT 2025}}
+\fancyfoot[C]{\thepage}
+\fancyfoot[L]{}
+\fancyfoot[R]{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% --- COMMANDE POUR LES TITRES DE SECTION ---
+\usepackage{titlesec}
+\titleformat{\section}
+{\normalfont\Large\bfseries\color{micmBlue}}
+{\thesection}{1em}{}
+\titleformat{\subsection}
+{\normalfont\large\bfseries\color{micmBlue!80!black}}
+{\thesubsection}{1em}{}
+
+% --- COMMANDE POUR LES CITATIONS ---
+\newenvironment{customquote}
+{\begin{tcolorbox}[colback=lightBlue, colframe=micmBlue, boxrule=1pt, arc=3mm, left=5mm, right=5mm]}
+	{\end{tcolorbox}}
+
+% --- INFORMATIONS DU DOCUMENT ---
+\title{
+	\color{micmBlue}\textbf{\Huge Stratégie d'Intégration, de Test et d'Assurance Qualité} \\
+	\vspace{0.5cm}
+	\large Système National de Suivi des Activités Industrielles (SNCSAI)
+}
+
+\date{}
+
+\begin{document}
+	
+	\maketitle
+	\thispagestyle{empty}
+	
+	% --- TABLE DES MATIÈRES ---
+	\clearpage
+	\addcontentsline{toc}{section}{}
+	\vspace{0.5cm}
+	\tableofcontents
+	\clearpage
+	
+	% ----------------------------------------------------------------
+	% --- CHAPITRE 1 : VISION & RÔLE DE L'ÉQUIPE ---
+	% ----------------------------------------------------------------
+	\section{Vision Générale et Rôle de l'Équipe 10}
+	
+	\subsection{Vision Commune du SNCSAI (Réunion Générale)}
+	
+	\begin{customquote}
+		\textbf{Vision : } Mettre en place une plateforme numérique unifiée pour la collecte, l'analyse et la diffusion des données industrielles clés, afin d'éclairer la prise de décision stratégique du Ministère de l'Industrie.
+	\end{customquote}
+	
+	\subsection{Objectifs Stratégiques du Système}
+	\begin{enumerate}
+		\item \textbf{Objectif 1 :} Centraliser les données dispersées.
+		\item \textbf{Objectif 2 :} Fournir des indicateurs fiables et en temps réel.
+		\item \textbf{Objectif 3 :} Améliorer la qualité et la traçabilité des informations.
+	\end{enumerate}
+	
+	\subsection{Le Module "Intégration \& Tests" (Équipe 10)}
+	\begin{itemize}
+		\item \textbf{À quoi sert ce module ?} Assurer que tous les modules communiquent correctement. Notre rôle est de garantir la qualité et la cohésion des 9 autres sous-modules du SNCSAI.
+		\item \textbf{Qui va l'utiliser ?} Principalement les \textbf{Développeurs/Scrum Masters} des autres équipes, le \textbf{Chief Product Owner} et le \textbf{PO de l'Équipe 10} pour valider le respect des critères de qualité globaux.
+	\end{itemize}
+	
+	% ----------------------------------------------------------------
+	% --- CHAPITRE 2 : ARTEFACTS SCRUM ET QUALITÉ ---
+	% ----------------------------------------------------------------
+	\section{Définition de la Qualité et Backlog (PO Équipe 10)}
+	
+	\subsection{Product Backlog (5 User Stories)}
+
+	\vspace{0.5cm}
+	
+	\begin{enumerate}
+		\item \textbf{US 1 (Priorité 1 : Indispensable) :} 
+		
+		\textit{En tant que Développeur, je veux un pipeline de \textbf{Continuous Integration (CI)} automatisé afin que chaque fusion de code déclenche immédiatement les tests unitaires et d'intégration.}
+		
+		\item \textbf{US 2 (Priorité 2) :} 
+		
+		\textit{En tant que PO global, je veux un \textbf{tableau de bord de qualité} unique affichant l'état des tests des 10 modules afin de suivre la santé globale du système.}
+		
+		\item \textbf{US 3 (Priorité 3) :} 
+		
+		\textit{En tant qu'Ingénieur Test, je veux automatiser les \textbf{tests d'interopérabilité} entre les modules Collecte de Données (Équipes 3 \& 4) et Analyse/Reporting (Équipe 7) afin de garantir la cohérence des indicateurs.}
+		
+		\item \textbf{US 4 (Priorité 4) :} 
+		
+		\textit{En tant que Scrum Master, je veux documenter un \textbf{Guide de Test d'Acceptation} clair pour chaque module afin de faciliter la validation des User Stories par chaque PO.}
+		
+		\item \textbf{US 5 (Priorité 5) :} 
+		
+		\textit{En tant que Dev/Ops, je veux configurer un \textbf{environnement de Staging} (Pré-Production) miroir afin que le PO global puisse valider les versions consolidées du SNCSAI avant la mise en production.}
+	\end{enumerate}
+	
+	\subsection{Justification de la Priorisation}
+	\begin{itemize}
+		\item La \textbf{US 1} (CI) est indispensable (Priorité 1) car elle pose la fondation de l'Intégration Continue, essentielle dans un projet multi-équipes où les conflits de code sont fréquents.
+		\item La \textbf{US 5} (Staging) peut venir plus tard (Priorité 5) car elle n'est nécessaire qu'après plusieurs sprints d'intégration réussie.
+	\end{itemize}
+	
+	\subsection{Definition of Done (DoD) Globale}
+	
+	\textit{Une tâche ou User Story est terminée lorsque :}
+	
+	\begin{enumerate}
+		\item \textbf{Développement :} Le code est revu par un pair (\textit{Peer Review}).
+		\item \textbf{Test Unitaire :} Couverture minimale de 80\% des tests unitaires réussie.
+		\item \textbf{Intégration :} Le code a été fusionné avec succès sur la branche d'intégration sans casser la build (Validation CI par l'Équipe 10).
+		\item \textbf{Acceptation :} Les tests d'acceptation utilisateur sont exécutés et validés par le PO.
+		\item \textbf{Sécurité/Admin :} Le respect des normes de sécurité et d'administration a été vérifié (Validation par l'Équipe 8).
+	\end{enumerate}
+	
+	% ----------------------------------------------------------------
+	% --- CHAPITRE 3 : PRÉPARATION DU SPRINT 1 ---
+	% ----------------------------------------------------------------
+	\section{Préparation du Sprint 1 : Mise en Place de l'Assurance Qualité}
+	
+	\subsection{Sprint Backlog (US les plus prioritaires)}
+	
+	Nous choisissons les deux User Stories les plus prioritaires pour ce Sprint : \textbf{US 1} (Pipeline CI) et \textbf{US 2} (Tableau de Bord Qualité).
+	
+	\subsubsection{US 1 : Pipeline de Continuous Integration (CI) automatisé}
+	
+	\begin{table}[h]
+		\centering
+		\begin{tabular}{|p{7cm}|p{3cm}|c|}
+			\hline
+			\rowcolor{headerGray}
+			\textbf{Tâche Technique} & \textbf{Responsable} & \textbf{Story Points} \\
+			\hline
+			Choisir l'outil CI/CD (GitLab/GitHub Actions) & Dev 1 & 3 \\
+			\hline
+			Écrire le script de base de la pipeline (build) & Dev 2 & 5 \\
+			\hline
+			Intégrer l'exécution des tests unitaires existants & Dev 1 & 3 \\
+			\hline
+			Configurer la notification d'échec de build (SM/PO) & Dev 2 & 2 \\
+			\hline
+			\rowcolor{headerGray}
+			\multicolumn{2}{|r|}{\textbf{Total Estimé US 1}} & \textbf{13 Points} \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	\subsubsection{US 2 : Tableau de bord de qualité unique}
+	
+	\begin{table}[h]
+		\centering
+		\begin{tabular}{|p{7cm}|p{3cm}|c|}
+			\hline
+			\rowcolor{headerGray}
+			\textbf{Tâche Technique} & \textbf{Responsable} & \textbf{Story Points} \\
+			\hline
+			Définir les indicateurs clés de qualité (avec le SM) & PO & 2 \\
+			\hline
+			Choisir la technologie de reporting (ex: Grafana) & Dev 2 & 5 \\
+			\hline
+			Créer une interface de tableau de bord de base & Dev 1 & 8 \\
+			\hline
+			Connecter le statut de build de la US 1 au tableau de bord & Dev 1 & 5 \\
+			\hline
+			\rowcolor{headerGray}
+			\multicolumn{2}{|r|}{\textbf{Total Estimé US 2}} & \textbf{20 Points} \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	\subsection{Total des Story Points Prévus pour le Sprint 1}
+	$$\text{Total Sprint 1} = 13 + 20 = \textbf{33 Story Points}$$
+	
+	% ----------------------------------------------------------------
+	% --- CHAPITRE 4 : RÉSULTATS ET RÉTROSPECTIVE ---
+	% ----------------------------------------------------------------
+	\section{Synthèse et Retours d'Expérience (Simulation)}
+	
+	\subsection{Sprint Review (Fonctionnalité Démontrable)}
+	
+	\textit{Fonctionnalité présentée à la fin du Sprint :}
+	
+	\begin{itemize}
+		\item \textbf{Fonctionnalité Montrée :} Le \textbf{Tableau de Bord de Qualité (US 2)} opérationnel, affichant en temps réel le succès ou l'échec de la dernière intégration de code dans le pipeline CI (US 1).
+		
+		\item \textbf{Utilité pour le Ministère :} Ce tableau de bord est essentiel pour le PO global. Il fournit un indicateur de la \textbf{fiabilité globale} du SNCSAI. Si la qualité de l'intégration est verte, le risque de problèmes en production est faible, assurant la continuité des activités industrielles.
+	\end{itemize}
+	
+	\subsection{Sprint Retrospective}
+	
+	\textit{Bilan du travail de l'équipe pour améliorer le processus :}
+	
+	\begin{tcolorbox}[colback=green!5, colframe=green!60!black, title=Ce qui a bien fonctionné]
+		L'alignement rapide entre le PO de l'équipe 10 et les Développeurs sur la \textbf{priorité absolue} de la mise en place de la CI (US 1).
+	\end{tcolorbox}
+	
+	\begin{tcolorbox}[colback=red!5, colframe=red!60!black, title=Ce qui a posé problème]
+		La difficulté à définir les \textbf{Critères de Test d'Acceptation} pour les User Stories des autres équipes sans interférer avec leur rôle de PO.
+	\end{tcolorbox}
+	
+	\begin{tcolorbox}[colback=blue!5, colframe=blue!60!black, title=Amélioration pour le prochain Sprint]
+		Mettre en place une \textbf{réunion de "Test Refinement"} obligatoire avec le PO de chaque autre équipe pour co-rédiger les scénarios de tests d'intégration critiques avant le début du Sprint.
+	\end{tcolorbox}
+	
+	% ----------------------------------------------------------------
+	% --- CONCLUSION ---
+	% ----------------------------------------------------------------
+	\section*{Conclusion}
+	\addcontentsline{toc}{section}{Conclusion}
+	
+	Ce document présente la stratégie d'intégration et de test pour le projet SNCSAI. L'équipe 10 s'engage à garantir la qualité et la cohésion du système global à travers une approche structurée et collaborative. Les prochains sprints permettront d'affiner et d'étendre les capacités de test et d'intégration du système.
+	
+\end{document}
